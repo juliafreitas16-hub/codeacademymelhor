@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CodeAcademy | Educação personalizada em tecnologia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #050508;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, h4, .btn-primary, .btn-outline, .hero-title-glow, .diff-title {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ========== FUNDO APENAS COM PONTINHOS DE LUZ AMARELA ========== */
+    .dots-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    
+    .light-dot {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: radial-gradient(circle, #FFC107, #FF8C00);
+      border-radius: 50%;
+      opacity: 0;
+      animation: dotFloat 12s infinite;
+      box-shadow: 0 0 6px rgba(255,193,7,0.5);
+    }
+    
+    @keyframes dotFloat {
+      0% {
+        transform: translateY(0px) translateX(0px);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.6;
+      }
+      80% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-100px) translateX(30px);
+        opacity: 0;
+      }
+    }
+    
+    .light-dot-slow {
+      animation-duration: 18s;
+    }
+    
+    .light-dot-fast {
+      animation-duration: 8s;
+    }
+
+    /* Custom cursor light effect */
+    .cursor-light {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255,193,7,0.2) 0%, rgba(255,140,0,0.06) 35%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: transform 0.06s ease-out;
+      filter: blur(12px);
+    }
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #FFC107;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px #FFC107;
+    }
+
+    /* PRELOADER */
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #050508;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .preloader.hide { opacity: 0; visibility: hidden; }
+    .preloader-content { text-align: center; }
+    
+    .preloader-wave {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 2rem;
+      position: relative;
+    }
+    .preloader-wave::before,
+    .preloader-wave::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: preloaderPulse 1.5s ease-out infinite;
+    }
+    .preloader-wave::before {
+      border: 3px solid #FFC107;
+      box-shadow: 0 0 20px #FFC107;
+      animation-delay: 0s;
+    }
+    .preloader-wave::after {
+      border: 2px solid #FF8C00;
+      animation-delay: 0.5s;
+    }
+    @keyframes preloaderPulse {
+      0% { width: 0px; height: 0px; opacity: 1; }
+      100% { width: 150px; height: 150px; opacity: 0; }
+    }
+    
+    .preloader-logo {
+      font-size: 3rem;
+      font-weight: 800;
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(135deg, #FFC107, #FF8C00, #FFC107);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: preloaderShine 1.8s ease infinite;
+      margin-bottom: 1rem;
+    }
+    @keyframes preloaderShine {
+      0% { background-position: 0% 50%; opacity: 0.7; }
+      50% { background-position: 100% 50%; opacity: 1; }
+      100% { background-position: 0% 50%; opacity: 0.7; }
+    }
+    .preloader-slogan {
+      font-size: 1rem;
+      color: #aaa;
+      letter-spacing: 2px;
+      animation: fadePulse 1.5s ease infinite;
+    }
+    @keyframes fadePulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .site-wrapper { position: relative; z-index: 2; background: transparent; display: none; }
+    section { padding: 5rem 2rem; position: relative; border-bottom: 1px solid rgba(255,193,7,0.05); }
+    .container { max-width: 1280px; margin: 0 auto; width: 100%; }
+
+    h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(120deg, #FFC107, #FF8C00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: #aaa;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #FFC107, #FF8C00);
+      border: none;
+      color: #050508;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(255,193,7,0.4); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #FFC107;
+      color: #FFC107;
+      padding: 0.85rem 1.8rem;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: rgba(255,193,7,0.1); transform: scale(1.02); }
+    .btn-sabermais {
+      background: rgba(255,193,7,0.15);
+      border: 1px solid rgba(255,193,7,0.5);
+      color: #FFC107;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: fit-content;
+    }
+    .btn-sabermais:hover {
+      background: linear-gradient(135deg, #FFC107, #FF8C00);
+      color: #050508;
+      border-color: transparent;
+      transform: scale(1.05);
+    }
+
+    /* Botão do modal - amarelo sem ícone */
+    .btn-modal {
+      background: linear-gradient(135deg, #FFC107, #FF8C00);
+      border: none;
+      color: #050508;
+      font-weight: 700;
+      padding: 0.9rem 2rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+      width: 100%;
+      margin-top: 1rem;
+    }
+    .btn-modal:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(255,193,7,0.4); }
+
+    /* Hero */
+    .hero-special { min-height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: none; }
+    .energy-book-container { position: relative; display: inline-block; margin-bottom: 1.5rem; }
+    .magic-book { font-size: 6rem; color: #FFC107; filter: drop-shadow(0 0 30px rgba(255,193,7,0.5)); animation: bookLevitate 3s ease-in-out infinite; cursor: pointer; }
+    @keyframes bookLevitate { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-12px); } }
+    .energy-waves { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; pointer-events: none; }
+    .energy-ring { position: absolute; top: 50%; left: 50%; border-radius: 50%; transform: translate(-50%, -50%); animation: ringExpand 2.5s ease-out infinite; }
+    .energy-ring:nth-child(1) { width: 100px; height: 100px; border: 2px solid #FFC107; animation-delay: 0s; }
+    .energy-ring:nth-child(2) { width: 160px; height: 160px; border: 2px solid #FF8C00; animation-delay: 0.5s; }
+    .energy-ring:nth-child(3) { width: 220px; height: 220px; border: 1px solid rgba(255,193,7,0.6); animation-delay: 1s; }
+    .energy-ring:nth-child(4) { width: 280px; height: 280px; border: 1px solid rgba(255,140,0,0.4); animation-delay: 1.5s; }
+    @keyframes ringExpand { 0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.8); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); } }
+    
+    .hero-title-glow {
+      font-size: 5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFC107, #FF8C00, #FFD54F);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShine 3s ease infinite, titleFloat 2s ease-in-out infinite;
+      margin-bottom: 1rem;
+      letter-spacing: 4px;
+    }
+    @keyframes textShine { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes titleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-8px); } }
+    
+    .slogan-highlight {
+      font-size: 1.3rem;
+      font-weight: 600;
+      font-family: 'Space Grotesk', sans-serif;
+      background: linear-gradient(120deg, #FFC107, #FF8C00);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 15px rgba(255,193,7,0.3);
+      margin: 0.8rem auto;
+      letter-spacing: 1px;
+    }
+    .hero-stats-special { display: flex; justify-content: center; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .stat-glow { background: rgba(255,193,7,0.08); backdrop-filter: blur(10px); padding: 0.8rem 1.8rem; border-radius: 60px; border: 1px solid rgba(255,193,7,0.3); text-align: center; }
+    .stat-number { font-size: 2rem; font-weight: 800; color: #FFC107; display: inline-block; }
+
+    /* Seção Sobre */
+    .about-story { margin-top: 2rem; }
+    .about-text { line-height: 1.7; color: #e0e0e0; }
+    .about-text p { margin-bottom: 1.2rem; }
+    .about-quote { background: rgba(255,193,7,0.08); border-left: 4px solid #FFC107; padding: 1.5rem; border-radius: 24px; margin: 1.5rem 0; font-style: italic; }
+
+    /* Diferencial principal */
+    .differential-highlight {
+      background: linear-gradient(145deg, #111118, #08080c);
+      border-radius: 48px;
+      padding: 2.5rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(255,193,7,0.3);
+      text-align: center;
+    }
+    .diff-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #FFC107;
+      margin-bottom: 1rem;
+    }
+    .diff-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .diff-feature { background: rgba(0,0,0,0.4); padding: 0.8rem; border-radius: 28px; backdrop-filter: blur(4px); font-size: 0.9rem; }
+
+    /* CARDS EM PÉ */
+    .courses-arch { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 2rem; 
+      margin-top: 3rem;
+    }
+    
+    .vertical-card {
+      background: linear-gradient(145deg, #111118, #0a0a10);
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+      cursor: pointer;
+      border: 1px solid rgba(255,193,7,0.15);
+      position: relative;
+      overflow: hidden;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .vertical-card:hover {
+      transform: translateY(-10px);
+      border-color: #FFC107;
+      box-shadow: 0 25px 40px -15px rgba(255,193,7,0.25);
+      background: linear-gradient(145deg, #15151f, #0c0c14);
+    }
+    
+    .card-front { transition: opacity 0.3s ease; }
+    .card-hover-content {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #1a1a28, #0f0f18);
+      border-radius: 32px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+    .vertical-card:hover .card-hover-content { opacity: 1; }
+    .vertical-card:hover .card-front { opacity: 0.3; }
+    .card-icon { font-size: 3rem; color: #FFC107; margin-bottom: 1.2rem; }
+    .vertical-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; font-weight: 700; }
+    .vertical-card p { font-size: 0.85rem; color: #bbb; line-height: 1.4; }
+    .hover-description { color: #FFC107; font-size: 0.9rem; line-height: 1.5; margin-bottom: 1rem; }
+    .hover-details { font-size: 0.8rem; color: #ddd; margin-top: 0.8rem; }
+
+    /* CARROSSEL DE BENEFÍCIOS */
+    .benefits-carousel-container {
+      position: relative;
+      margin-top: 2rem;
+      padding: 0 3rem;
+    }
+    
+    .benefits-carousel {
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .benefits-track {
+      display: flex;
+      gap: 1.8rem;
+      transition: transform 0.5s ease-in-out;
+    }
+    
+    .benefit-card {
+      flex: 0 0 calc(33.333% - 1.2rem);
+      background: rgba(15, 15, 22, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.8rem;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,193,7,0.12);
+      min-width: 0;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255,193,7,0.4);
+      background: rgba(20, 20, 30, 0.8);
+    }
+    
+    .benefit-icon { font-size: 2.5rem; color: #FFC107; margin-bottom: 1rem; }
+    .benefit-card h4 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.8rem; color: #FFC107; font-family: 'Space Grotesk', sans-serif; }
+    .benefit-card p { font-size: 0.9rem; color: #ccc; line-height: 1.5; }
+    
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 45px;
+      height: 45px;
+      background: rgba(255,193,7,0.15);
+      border: 1px solid rgba(255,193,7,0.4);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      z-index: 10;
+    }
+    
+    .carousel-arrow:hover {
+      background: #FFC107;
+      color: #050508;
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .carousel-arrow-left {
+      left: 0;
+    }
+    
+    .carousel-arrow-right {
+      right: 0;
+    }
+    
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+    
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255,193,7,0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .carousel-dot.active {
+      background: #FFC107;
+      width: 25px;
+      border-radius: 10px;
+    }
+    
+    @media (max-width: 1000px) {
+      .benefit-card { flex: 0 0 calc(50% - 0.9rem); }
+    }
+    
+    @media (max-width: 768px) {
+      .benefit-card { flex: 0 0 100%; }
+      .benefits-carousel-container { padding: 0 2rem; }
+    }
+
+    /* Carrossel infinito depoimentos */
+    .infinite-scroll { overflow: hidden; mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); margin-top: 2rem; }
+    .infinite-track { display: flex; gap: 2rem; width: max-content; animation: scrollInfinite 28s linear infinite; }
+    .infinite-track:hover { animation-play-state: paused; }
+    .testi-card { background: linear-gradient(135deg, #15151c, #0c0c12); border-radius: 32px; padding: 1.5rem; width: 330px; flex-shrink: 0; border: 1px solid rgba(255,193,7,0.2); }
+    .testi-card p { font-size: 0.9rem; line-height: 1.5; color: #ddd; }
+    @keyframes scrollInfinite { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* Modal */
+    .modal-modern {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.94); backdrop-filter: blur(14px);
+      z-index: 10001; display: flex; align-items: center; justify-content: center;
+      visibility: hidden; opacity: 0; transition: 0.2s;
+    }
+    .modal-modern.active { visibility: visible; opacity: 1; }
+    .modal-content {
+      background: linear-gradient(145deg, #12121a, #0a0a10);
+      border-radius: 48px;
+      max-width: 550px;
+      width: 90%;
+      padding: 2rem;
+      border-top: 5px solid #FFC107;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-content::-webkit-scrollbar { width: 5px; }
+    .modal-content::-webkit-scrollbar-track { background: #1a1a24; border-radius: 10px; }
+    .modal-content::-webkit-scrollbar-thumb { background: #FFC107; border-radius: 10px; }
+    .modal-descricao-completa {
+      background: rgba(255,193,7,0.08);
+      padding: 1.2rem;
+      border-radius: 24px;
+      margin: 1rem 0;
+      line-height: 1.6;
+      color: #ddd;
+    }
+    .period-selector { display: flex; gap: 1rem; margin: 1.5rem 0; flex-wrap: wrap; }
+    .period-option { background: #1f1f2a; padding: 0.6rem 1.4rem; border-radius: 40px; cursor: pointer; transition: 0.2s; }
+    .period-option.selected { background: #FFC107; color: #050508; font-weight: bold; }
+
+    /* Modal de Agradecimento */
+    .thankyou-modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.96); backdrop-filter: blur(16px);
+      z-index: 10002; display: flex; align-items: center; justify-content: center;
+      visibility: hidden; opacity: 0; transition: 0.3s;
+    }
+    .thankyou-modal.active { visibility: visible; opacity: 1; }
+    .thankyou-content {
+      background: linear-gradient(145deg, #12121a, #0a0a10);
+      border-radius: 48px;
+      max-width: 450px;
+      width: 90%;
+      padding: 2.5rem;
+      text-align: center;
+      border-top: 5px solid #FFC107;
+      animation: modalPop 0.4s ease;
+    }
+    @keyframes modalPop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .thankyou-content i { font-size: 4rem; color: #FFC107; margin-bottom: 1rem; }
+    .thankyou-content h3 { font-size: 1.8rem; margin-bottom: 1rem; font-family: 'Space Grotesk', sans-serif; }
+    .thankyou-content p { color: #ccc; margin-bottom: 1.5rem; }
+    .thankyou-btn { background: linear-gradient(135deg, #FFC107, #FF8C00); border: none; padding: 0.8rem 2rem; border-radius: 60px; font-weight: 600; cursor: pointer; }
+
+    /* Contato */
+    .contact-grid { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2rem; }
+    .contact-card { flex: 1; background: #0f0f16; border-radius: 32px; padding: 2rem; }
+    .contact-card input, .contact-card textarea { width: 100%; padding: 1rem; margin: 0.8rem 0; background: #1a1a24; border: none; border-radius: 60px; color: white; font-family: 'Inter', sans-serif; }
+    .contact-card textarea { border-radius: 28px; resize: vertical; }
+
+    footer { background: #020205; padding: 2rem; text-align: center; border-top: 1px solid #1f1f2a; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Botão Voltar ao Topo */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, #FFC107, #FF8C00);
+      border: none;
+      border-radius: 50%;
+      color: #050508;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 999;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255,193,7,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+    }
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 35px rgba(255,193,7,0.6);
+    }
+    .back-to-top i {
+      animation: bounceArrow 1.5s ease infinite;
+    }
+    @keyframes bounceArrow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title-glow { font-size: 2.8rem; letter-spacing: 2px; }
+      .magic-book { font-size: 4.5rem; }
+      h2 { font-size: 2rem; }
+      section { padding: 3rem 1.2rem; }
+      .slogan-highlight { font-size: 1rem; }
+      .diff-title { font-size: 1.5rem; }
+      .stat-number { font-size: 1.5rem; }
+      .back-to-top {
+        width: 45px;
+        height: 45px;
+        font-size: 1.2rem;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- FUNDO APENAS COM PONTINHOS DE LUZ AMARELA -->
+<div class="dots-bg" id="dotsBg"></div>
+
+<div class="cursor-light" id="cursorLight"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="preloader" id="preloader">
+  <div class="preloader-content">
+    <div class="preloader-wave"></div>
+    <div class="preloader-logo">CodeAcademy</div>
+    <div class="preloader-slogan">"Quando seu esforço tem valor, seu futuro ganha vigor."</div>
+  </div>
+</div>
+
+<!-- Botão Voltar ao Topo -->
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<div class="site-wrapper">
+  <!-- HERO -->
+  <section class="hero-special">
+    <div class="container" style="text-align: center;">
+      <div class="energy-book-container">
+        <i class="fas fa-book-open magic-book"></i>
+        <div class="energy-waves">
+          <div class="energy-ring"></div>
+          <div class="energy-ring"></div>
+          <div class="energy-ring"></div>
+          <div class="energy-ring"></div>
+        </div>
+      </div>
+      <h1 class="hero-title-glow">CodeAcademy</h1>
+      <div class="slogan-highlight">"Quando seu esforço tem valor, seu futuro ganha vigor."</div>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+        <button class="btn-primary" id="scrollCursosBtn"><i class="fas fa-rocket"></i> Conheça nossos cursos</button>
+        <button class="btn-outline" id="scrollContatoBtn"><i class="fas fa-pen"></i> Inscreva-se agora</button>
+      </div>
+      <div class="hero-stats-special">
+        <div class="stat-glow"><span class="stat-number" id="alunosCounter">0</span><span>+</span><br>Alunos formados</div>
+        <div class="stat-glow"><span class="stat-number" id="satisfacaoCounter">0</span><span>%</span><br>Satisfação</div>
+        <div class="stat-glow"><span class="stat-number" id="projetosCounter">0</span><span>+</span><br>Projetos</div>
+        <div class="stat-glow"><span class="stat-number" id="anosCounter">0</span><span>+</span><br>Anos de excelência</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container reveal">
+      <h2>Nossa História</h2>
+      <div class="about-story">
+        <div class="about-text">
+          <p>A CodeAcademy nasceu da percepção de um problema silencioso no ensino de tecnologia: milhares de alunos abandonavam os estudos não por falta de capacidade ou talento, mas porque eram forçados a acompanhar um ritmo padronizado que não respeitava suas características individuais.</p>
+          <p>Seus fundadores, educadores e desenvolvedores com vasta experiência, identificaram que a maioria das escolas aplicava metodologias engessadas, onde todos os alunos precisavam aprender no mesmo tempo, sem considerar dificuldades específicas ou talentos particulares. Foi diante dessa realidade que a <strong>CodeAcademy</strong> foi criada: para oferecer uma experiência educacional verdadeiramente centrada no ser humano.</p>
+          <div class="about-quote"><i class="fas fa-quote-left" style="color:#FFC107; margin-right:10px;"></i> Acreditamos que todos possuem potencial para aprender programação quando recebem orientação adequada, suporte constante e um ambiente que respeite seu processo de evolução.</div>
+          <p>Com uma metodologia baseada em acompanhamento individual, a CodeAcademy já transformou a trajetória de milhares de estudantes que hoje ocupam posições de destaque no mercado de tecnologia. Nosso compromisso não é apenas ensinar código, mas formar profissionais confiantes, preparados e realizados.</p>
+          <p>Cada aluno é único, e por isso construímos jornadas personalizadas que valorizam o ritmo, as dificuldades e os objetivos de cada um. Transformamos potencial em conhecimento e conhecimento em oportunidades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAL PRINCIPAL -->
+  <section id="diferencial-principal">
+    <div class="container reveal">
+      <div class="differential-highlight">
+        <i class="fas fa-chalkboard-user" style="font-size: 3rem; color: #FFC107; margin-bottom: 1rem;"></i>
+        <div class="diff-title">Nosso Diferencial</div>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1rem; color: #ddd;">Cada aluno possui uma jornada personalizada de desenvolvimento. A CodeAcademy acompanha de perto:</p>
+        <div class="diff-features-grid">
+          <div class="diff-feature"><i class="fas fa-hourglass-half"></i> Ritmo de aprendizagem</div>
+          <div class="diff-feature"><i class="fas fa-exclamation-triangle"></i> Dificuldades encontradas</div>
+          <div class="diff-feature"><i class="fas fa-chart-line"></i> Evolução técnica</div>
+          <div class="diff-feature"><i class="fas fa-users"></i> Participação nas atividades</div>
+          <div class="diff-feature"><i class="fas fa-star"></i> Pontos fortes e áreas de melhoria</div>
+        </div>
+        <p style="margin-top: 1.5rem; font-weight: 500;">Esse acompanhamento permite criar estratégias mais eficientes para cada estudante, aumentando o desempenho e reduzindo a frustração. <strong style="color:#FFC107;"><br>Este é o diferencial que torna a CodeAcademy única.<br></strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS -->
+  <section id="cursos">
+    <div class="container reveal">
+      <h2>Nossas Trilhas <span style="color:#FFC107">Inovadoras</span></h2>
+      <div class="courses-arch" id="coursesArch"></div>
+    </div>
+  </section>
+
+  <!-- RECONHECIMENTO E BENEFÍCIOS - CARROSSEL COM SETAS -->
+  <section id="reconhecimento">
+    <div class="container reveal">
+      <h2>Reconhecimento e Benefícios</h2>
+      <p class="section-sub"></p>
+      <div class="benefits-carousel-container">
+        <div class="carousel-arrow carousel-arrow-left" id="benefitsPrev"><i class="fas fa-chevron-left"></i></div>
+        <div class="carousel-arrow carousel-arrow-right" id="benefitsNext"><i class="fas fa-chevron-right"></i></div>
+        <div class="benefits-carousel">
+          <div class="benefits-track" id="benefitsTrack"></div>
+        </div>
+        <div class="carousel-dots" id="benefitsDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="container reveal">
+      <h2>O que nossos alunos dizem</h2>
+      <div class="infinite-scroll"><div class="infinite-track" id="infiniteTrack"></div></div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="container reveal">
+      <h2>Comece sua jornada hoje</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <p style="margin: 0 0 1.5rem 0; color: #aaa;">
+            <i class="fas fa-map-marker-alt" style="color:#FFC107;"></i> Av. Paulista, 1000 - São Paulo, SP
+          </p>
+          <p style="margin: 0 0 1.5rem 0; color: #aaa;">
+            <i class="fas fa-clock" style="color:#FFC107;"></i> Atendimento: Seg-Sex 8h às 20h | Sáb 9h-14h
+          </p>
+          <p style="margin: 0; color: #aaa;">
+            <i class="fas fa-envelope" style="color:#FFC107;"></i> contato@codeacademy.com
+          </p>
+        </div>
+        <div class="contact-card">
+          <h4 style="margin-bottom:1rem;">Preencha seus dados</h4>
+          <input type="text" id="formName" placeholder="Seu nome completo">
+          <input type="email" id="formEmail" placeholder="Digite seu e-mail">
+          <textarea id="formMsg" rows="3" placeholder="Conte-nos sobre seu objetivo profissional..."></textarea>
+          <button class="btn-primary" id="sendMsgBtn" style="width:100%">Enviar mensagem →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="font-size: 0.9rem;">CodeAcademy — "Quando seu esforço tem valor, seu futuro ganha vigor."</p>
+    <p style="margin-top:1rem; font-size:0.75rem; color:#555;">© 2025 CodeAcademy. Ensino personalizado que transforma carreiras.</p>
+  </footer>
+</div>
+
+<!-- Modal Curso -->
+<div class="modal-modern" id="courseModal">
+  <div class="modal-content">
+    <h3 id="modalTitle"></h3>
+    <div class="modal-descricao-completa" id="modalFullDesc"></div>
+    <p><strong> Níveis disponíveis:</strong> Iniciante | Intermediário | Avançado</p>
+    <p><strong> Escolha a turma ideal para você:</strong></p>
+    <div class="period-selector" id="periodSelector">
+      <div class="period-option" data-period="Manhã"> Manhã (08h-11h)</div>
+      <div class="period-option" data-period="Tarde"> Tarde (14h-17h)</div>
+      <div class="period-option" data-period="Noite"> Noite (18h-21h)</div>
+    </div>
+    <button class="btn-modal" id="confirmWhatsappModal">Quero me inscrever</button>
+  </div>
+</div>
+
+<!-- Modal de Agradecimento -->
+<div class="thankyou-modal" id="thankyouModal"><div class="thankyou-content"><i class="fas fa-check-circle"></i><h3>Obrigada!</h3><p>Obrigada por entrar em contato. Logo logo retornaremos sua mensagem.</p><button class="thankyou-btn" id="closeThankyouBtn">Fechar</button></div></div>
+
+<script>
+  // Criar pontinhos de luz
+  function createDots() {
+    const container = document.getElementById('dotsBg');
+    if(!container) return;
+    for(let i = 0; i < 120; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'light-dot';
+      if(i % 3 === 0) dot.classList.add('light-dot-slow');
+      if(i % 5 === 0) dot.classList.add('light-dot-fast');
+      dot.style.left = Math.random() * 100 + '%';
+      dot.style.top = Math.random() * 100 + '%';
+      dot.style.animationDelay = Math.random() * 15 + 's';
+      dot.style.width = (1 + Math.random() * 3) + 'px';
+      dot.style.height = dot.style.width;
+      container.appendChild(dot);
+    }
+  }
+
+  // Dados dos benefícios
+  const benefitsData = [
+    { icon: "fas fa-certificate", title: "Certificação Reconhecida", desc: "Receba certificados de conclusão ao final de cada curso, comprovando suas competências e fortalecendo seu currículo profissional." },
+    { icon: "fas fa-laptop-house", title: "Ensino Presencial e Online", desc: "Escolha a modalidade que melhor se adapta à sua rotina. Estude presencialmente em nossas unidades ou acompanhe as aulas de forma online com a mesma qualidade de ensino." },
+    { icon: "fas fa-book-open", title: "Material Didático Exclusivo", desc: "Tenha acesso a apostilas digitais, exercícios práticos, projetos guiados e conteúdos complementares desenvolvidos pela equipe da CodeAcademy." },
+    { icon: "fas fa-file-excel", title: "Pacote Office Incluso", desc: "Aprenda a utilizar ferramentas essenciais do mercado de trabalho, incluindo Word, Excel, PowerPoint e outras aplicações fundamentais para o ambiente corporativo." },
+    { icon: "fas fa-medal", title: "Instituição de Referência", desc: "A CodeAcademy é reconhecida por sua metodologia focada no aluno, combinando tecnologia, acompanhamento personalizado e formação prática para o mercado de trabalho." },
+    { icon: "fas fa-chalkboard-user", title: "Professores Especializados", desc: "Aprenda com profissionais que possuem experiência real em desenvolvimento de software, tecnologia e inovação." },
+    { icon: "fas fa-briefcase", title: "Projetos para Portfólio", desc: "Desenvolva aplicações e projetos reais durante os cursos para construir um portfólio profissional desde o início da formação." },
+    { icon: "fas fa-chart-line", title: "Preparação para o Mercado", desc: "Além do conteúdo técnico, os alunos recebem orientações sobre carreira, currículo, entrevistas e oportunidades na área de tecnologia." }
+  ];
+
+  // Carrossel de benefícios
+  let currentBenefitIndex = 0;
+  let benefitsPerView = 3;
+  
+  function updateBenefitsPerView() {
+    const width = window.innerWidth;
+    if (width < 768) benefitsPerView = 1;
+    else if (width < 1000) benefitsPerView = 2;
+    else benefitsPerView = 3;
+  }
+  
+  function buildBenefitsCarousel() {
+    const track = document.getElementById('benefitsTrack');
+    const dotsContainer = document.getElementById('benefitsDots');
+    if(!track) return;
+    
+    track.innerHTML = '';
+    benefitsData.forEach(b => {
+      const card = document.createElement('div');
+      card.className = 'benefit-card';
+      card.innerHTML = `<div class="benefit-icon"><i class="${b.icon}"></i></div><h4>${b.title}</h4><p>${b.desc}</p>`;
+      track.appendChild(card);
+    });
+    
+    updateBenefitsPerView();
+    updateCarousel();
+    createDots();
+  }
+  
+  function updateCarousel() {
+    const track = document.getElementById('benefitsTrack');
+    const dotsContainer = document.getElementById('benefitsDots');
+    if(!track) return;
+    
+    const totalSlides = benefitsData.length;
+    const maxIndex = Math.max(0, totalSlides - benefitsPerView);
+    if (currentBenefitIndex > maxIndex) currentBenefitIndex = maxIndex;
+    if (currentBenefitIndex < 0) currentBenefitIndex = 0;
+    
+    const cardWidth = track.children[0]?.offsetWidth || 300;
+    const gap = 28;
+    const offset = currentBenefitIndex * (cardWidth + gap);
+    track.style.transform = `translateX(-${offset}px)`;
+    
+    // Atualizar dots
+    const totalDots = Math.ceil(totalSlides / benefitsPerView);
+    dotsContainer.innerHTML = '';
+    for(let i = 0; i < totalDots; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'carousel-dot';
+      if(i === Math.floor(currentBenefitIndex / benefitsPerView)) dot.classList.add('active');
+      dot.addEventListener('click', () => {
+        currentBenefitIndex = i * benefitsPerView;
+        updateCarousel();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+  
+  function nextBenefit() {
+    const totalSlides = benefitsData.length;
+    const maxIndex = Math.max(0, totalSlides - benefitsPerView);
+    if (currentBenefitIndex + benefitsPerView < totalSlides) {
+      currentBenefitIndex += benefitsPerView;
+    } else {
+      currentBenefitIndex = 0;
+    }
+    updateCarousel();
+  }
+  
+  function prevBenefit() {
+    if (currentBenefitIndex - benefitsPerView >= 0) {
+      currentBenefitIndex -= benefitsPerView;
+    } else {
+      const totalSlides = benefitsData.length;
+      const maxIndex = Math.max(0, totalSlides - benefitsPerView);
+      currentBenefitIndex = maxIndex;
+    }
+    updateCarousel();
+  }
+
+  // Botão Voltar ao Topo
+  function initBackToTop() {
+    const btn = document.getElementById('backToTop');
+    if (!btn) return;
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+    
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  
+  // Inicialização
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('hide');
+    setTimeout(() => {
+      document.getElementById('preloader').style.display = 'none';
+      document.querySelector('.site-wrapper').style.display = 'block';
+      createDots();
+      initCursor(); 
+      startAnimatedCounters(); 
+      buildVerticalCourses(); 
+      buildInfiniteTestimonials(); 
+      buildBenefitsCarousel();
+      animateOnScroll();
+      initBackToTop();
+      
+      // Eventos do carrossel
+      document.getElementById('benefitsPrev')?.addEventListener('click', prevBenefit);
+      document.getElementById('benefitsNext')?.addEventListener('click', nextBenefit);
+      window.addEventListener('resize', () => {
+        updateBenefitsPerView();
+        updateCarousel();
+      });
+    }, 600);
+  }, 3000);
+
+  function initCursor() {
+    const light = document.getElementById('cursorLight'), dot = document.getElementById('cursorDot');
+    document.addEventListener('mousemove', (e) => { 
+      light.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`; 
+      dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`; 
+    });
+  }
+
+  function startAnimatedCounters() {
+    const counters = [
+      { element: document.getElementById('alunosCounter'), target: 5000 },
+      { element: document.getElementById('satisfacaoCounter'), target: 95 },
+      { element: document.getElementById('projetosCounter'), target: 300 },
+      { element: document.getElementById('anosCounter'), target: 8 }
+    ];
+    counters.forEach(counter => {
+      if (!counter.element) return;
+      let current = 0;
+      const duration = 4000;
+      const stepTime = 30;
+      const steps = duration / stepTime;
+      const increment = counter.target / steps;
+      const updateCounter = () => {
+        current += increment;
+        if (current < counter.target) {
+          counter.element.innerText = Math.floor(current);
+          setTimeout(updateCounter, stepTime);
+        } else { counter.element.innerText = counter.target; }
+      };
+      updateCounter();
+    });
+  }
+
+  const cursosData = [
+    { name: "Desenvolvimento Web Full Stack", desc: "HTML, CSS, React, Node.js, MongoDB. Torne-se um profissional completo.", fullDesc: "Curso completo para quem deseja dominar o desenvolvimento web moderno. Você aprenderá front-end com React, back-end com Node.js e banco de dados MongoDB. Ao final, estará apto a construir aplicações completas do zero. Inclui projetos práticos e mentoria individual.", icon: "fab fa-react", details: "Duração: 8 meses | Projetos: 5 projetos reais | Certificado: Sim" },
+    { name: "Python para Iniciantes", desc: "Lógica de programação, automação, análise de dados e primeiros passos.", fullDesc: "O curso ideal para quem nunca programou. Aprenda lógica de programação, estruturas de dados, automação de tarefas e introdução à análise de dados com Python.", icon: "fab fa-python", details: "Duração: 4 meses | Projetos: 3 projetos práticos | Certificado: Sim" },
+    { name: "Desenvolvimento Mobile", desc: "React Native, Flutter e Kotlin. Crie apps para Android e iOS.", fullDesc: "Desenvolva aplicativos mobile profissionais utilizando as principais tecnologias do mercado: React Native, Flutter e Kotlin.", icon: "fas fa-mobile-alt", details: "Duração: 6 meses | Projetos: 4 apps completos | Certificado: Sim" },
+    { name: "Banco de Dados e SQL", desc: "Modelagem, consultas avançadas, MySQL, PostgreSQL e otimização.", fullDesc: "Aprenda desde modelagem de dados até consultas complexas, otimização e administração de bancos de dados relacionais como MySQL e PostgreSQL.", icon: "fas fa-database", details: "Duração: 5 meses | Projetos: 2 projetos de modelagem | Certificado: Sim" },
+    { name: "Inteligência Artificial e Automação", desc: "Machine Learning, redes neurais e automação de processos com Python.", fullDesc: "Explore o mundo da IA: machine learning, redes neurais, processamento de dados e automação inteligente de processos utilizando Python.", icon: "fas fa-robot", details: "Duração: 7 meses | Projetos: 3 projetos de IA | Certificado: Sim" }
+  ];
+
+  function buildVerticalCourses() {
+    const container = document.getElementById('coursesArch');
+    if(!container) return;
+    cursosData.forEach((c) => {
+      let card = document.createElement('div'); card.className = 'vertical-card';
+      card.innerHTML = `<div class="card-front"><div class="card-icon"><i class="${c.icon}"></i></div><h3>${c.name}</h3><p>${c.desc}</p><button class="btn-sabermais"><i class="fas fa-info-circle"></i> Saber mais</button></div><div class="card-hover-content"><i class="fas fa-info-circle" style="font-size: 2rem; color: #FFC107; margin-bottom: 1rem;"></i><div class="hover-description"><strong>${c.name}</strong><br>${c.fullDesc.substring(0, 100)}...</div><div class="hover-details"><i class="fas fa-clock"></i> ${c.details}</div></div>`;
+      const btn = card.querySelector('.btn-sabermais');
+      btn.addEventListener('click', (e) => { e.stopPropagation(); openModal(c.name, c.fullDesc); });
+      container.appendChild(card);
+    });
+  }
+
+  let currentCourse = "", selectedPeriod = "Manhã";
+  function openModal(name, desc) { 
+    currentCourse = name; 
+    document.getElementById('modalTitle').innerText = name; 
+    document.getElementById('modalFullDesc').innerHTML = `<i class="fas fa-graduation-cap" style="color:#FFC107; margin-right:8px;"></i> ${desc}`;
+    document.getElementById('courseModal').classList.add('active'); 
+    updatePeriodUI(); 
+  }
+  function updatePeriodUI() { document.querySelectorAll('.period-option').forEach(opt=>{ if(opt.dataset.period === selectedPeriod) opt.classList.add('selected'); else opt.classList.remove('selected'); }); }
+  document.querySelectorAll('.period-option').forEach(opt=>{ opt.addEventListener('click',()=>{ selectedPeriod = opt.dataset.period; updatePeriodUI(); }); });
+  document.getElementById('confirmWhatsappModal')?.addEventListener('click',()=>{ 
+    document.getElementById('courseModal').classList.remove('active');
+    document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('courseModal')?.addEventListener('click',(e)=>{ if(e.target===document.getElementById('courseModal')) document.getElementById('courseModal').classList.remove('active'); });
+
+  function buildInfiniteTestimonials() {
+    const dep = [{ nome:"Mariana Costa", text:"A CodeAcademy transformou minha carreira!", img:"https://randomuser.me/api/portraits/women/68.jpg", stars:"★★★★★" },{ nome:"Lucas Almeida", text:"Respeitaram meu ritmo e hoje sou desenvolvedor full stack.", img:"https://randomuser.me/api/portraits/men/32.jpg", stars:"★★★★★" },{ nome:"Fernanda Rocha", text:"Metodologia única, professores atenciosos.", img:"https://randomuser.me/api/portraits/women/44.jpg", stars:"★★★★★" },{ nome:"Pedro Henrique", text:"Aprendi mais em 6 meses do que em 2 anos de faculdade.", img:"https://randomuser.me/api/portraits/men/75.jpg", stars:"★★★★★" },{ nome:"Camila Santos", text:"Ambiente acolhedor e projetos práticos incríveis.", img:"https://randomuser.me/api/portraits/women/90.jpg", stars:"★★★★★" }];
+    const track = document.getElementById('infiniteTrack');
+    if(!track) return;
+    [...dep, ...dep].forEach(t=>{ let card = document.createElement('div'); card.className = 'testi-card'; card.innerHTML = `<div style="display:flex; gap:1rem; align-items:center; margin-bottom:1rem;"><img src="${t.img}" style="width:50px;height:50px;border-radius:50%;border:2px solid #FFC107"><div><strong>${t.nome}</strong><div style="color:#FFC107; font-size:0.9rem;">${t.stars}</div></div></div><p>"${t.text}"</p>`; track.appendChild(card); });
+  }
+
+  function animateOnScroll() { 
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries=>entries.forEach(e=>e.isIntersecting&&e.target.classList.add('active')),{threshold:0.1});
+    reveals.forEach(r=>observer.observe(r));
+  }
+
+  document.getElementById('scrollCursosBtn')?.addEventListener('click',()=>document.getElementById('cursos').scrollIntoView({behavior:'smooth'}));
+  document.getElementById('scrollContatoBtn')?.addEventListener('click',()=>document.getElementById('contato').scrollIntoView({behavior:'smooth'}));
+
+  const thankYouModal = document.getElementById('thankyouModal');
+  document.getElementById('sendMsgBtn')?.addEventListener('click',()=>{ 
+    const name = document.getElementById('formName')?.value;
+    if(name) { thankYouModal.classList.add('active'); document.getElementById('formName').value = ''; document.getElementById('formEmail').value = ''; document.getElementById('formMsg').value = ''; setTimeout(() => thankYouModal.classList.remove('active'), 4000); } 
+    else alert('Por favor, preencha seu nome antes de enviar.');
+  });
+  document.getElementById('closeThankyouBtn')?.addEventListener('click', () => thankYouModal.classList.remove('active'));
+  thankYouModal?.addEventListener('click', (e) => { if(e.target === thankYouModal) thankYouModal.classList.remove('active'); });
+</script>
+</body>
+</html>
